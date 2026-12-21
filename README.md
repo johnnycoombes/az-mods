@@ -49,3 +49,5 @@ Releases are built with `azmod-pack build` in the SDK container (`az-mods-sdk:1`
 GPL-3.0-only (see `LICENSE` and each mod's own `LICENSE`). This repository contains no firmware,
 update files, keys, decompiled code or deck artwork. AZ-MODS and these mods are community
 projects, not made, supported or endorsed by Pioneer DJ or AlphaTheta.
+
+https://ko-fi.com/johnnycoombes
