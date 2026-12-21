@@ -336,9 +336,9 @@ Then **Reload**.
 
 ## Build
 
-```bash
-make CC=aarch64-linux-gnu-gcc
-python3 ../../az-mods-sdk/tools/azmod_pack.py package .
+```sh
+azmod-pack build active-loop
+azmod-pack validate active-loop
 ```
 
 `min_core` is `1.2.3`. Does not hook MoveCheckingStrategy.
