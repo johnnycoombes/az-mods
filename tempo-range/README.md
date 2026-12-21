@@ -61,19 +61,19 @@ tempo-range is on.
 ## What it does
 
 - `claim_hook` on `TempoCtl::recompute` at VA `0x149afe8`.
-- Calls the original, then for range enum 0/1/2 rewrites:
+- Calls the original, then for a remapped ±6 or ±10 slot (range enum 0/1) rewrites:
   - `TempoControl+0x14` — smooth pitch (meter / % readout)
   - `TempoControl+0x18` — quantised pitch (what playback uses)
 - Re-calls `ST_SET_TEMPO` at `0x1525c80` with the new applied value so the
   player engine, Pro DJ Link status and SYNC followers see it.
-- Quantiser keeps `N × step = mult`: step 0.0001 (0.01%) for ±4%, 0.0002 (0.02%) for ±8%,
-  0.0005 (0.05%) for ±16%. Values are clamped to ±1.0 (the firmware's hard ceiling).
+- Quantiser keeps `N × step = mult`: step 0.0001 (0.01%) for ±4%, 0.0002 (0.02%) for ±8%.
+  ±16% is stock (0.05% steps). Values are clamped to ±1.0 (the firmware's hard ceiling).
 - Two Mod Menu on/off rows (`use4`, `use8`, default on) under the **Custom Tempo Range**
   group; off leaves that slot stock. Settings follow the USB (`MODS/azmods.cfg`).
 
 ## What it does not do
 
-- Does **not** change WIDE.
+- Does **not** change ±16% or WIDE.
 - Does **not** redraw the pitch-scale artwork — ticks stay at the stock
   6/10/16/100 marks, so a custom range is numerically right but the printed
   scale will not match.
